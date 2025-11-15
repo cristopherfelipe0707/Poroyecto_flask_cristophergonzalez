@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 2 - Comparar Nombres</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Ejercicio 2: Comparar Nombres</h1>
+        <p>Ingresa 3 nombres para ver cuál tiene más caracteres</p>
+        
+        <form method="POST">
+            <div class="form-group">
+                <label for="n1">Primer Nombre:</label>
+                <input type="text" id="n1" name="n1" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="n2">Segundo Nombre:</label>
+                <input type="text" id="n2" name="n2" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="n3">Tercer Nombre:</label>
+                <input type="text" id="n3" name="n3" required>
+            </div>
+            
+            <button type="submit">Comparar</button>
+        </form>
+        
+        {% if n1 is defined %}
+        <div class="resultado">
+            <h3>Resultados:</h3>
+            
+            <table>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Cantidad de Caracteres</th>
+                </tr>
+                <tr>
+                    <td>{{ n1 }}</td>
+                    <td>{{ n1|length }}</td>
+                </tr>
+                <tr>
+                    <td>{{ n2 }}</td>
+                    <td>{{ n2|length }}</td>
+                </tr>
+                <tr>
+                    <td>{{ n3 }}</td>
+                    <td>{{ n3|length }}</td>
+                </tr>
+            </table>
+            
+            <h4>Conclusión:</h4>
+            <p>El nombre con más caracteres es: <strong>{{ nombre_mayor }}</strong></p>
+            <p>Tiene {{ caracteres }} caracteres en total</p>
+        </div>
+        {% endif %}
+        
+        <a href="/" class="volver">Volver al inicio</a>
+        
+        <div class="autor">
+            <p>Cristopher Gonzalez</p>
+        </div>
+    </div>
+</body>
+</html>

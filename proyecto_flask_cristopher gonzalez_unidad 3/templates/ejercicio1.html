@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 1 - Calculadora de Notas</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Ejercicio 1: Calculadora de Notas</h1>
+        <p>Ingresa 3 notas y asistencia para calcular el promedio</p>
+        
+        <form method="POST">
+            <div class="form-group">
+                <label for="n1">Nota 1 (10-70):</label>
+                <input type="number" id="n1" name="n1" step="0.1" min="10" max="70" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="n2">Nota 2 (10-70):</label>
+                <input type="number" id="n2" name="n2" step="0.1" min="10" max="70" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="n3">Nota 3 (10-70):</label>
+                <input type="number" id="n3" name="n3" step="0.1" min="10" max="70" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="asist">Asistencia (0-100%):</label>
+                <input type="number" id="asist" name="asist" step="0.1" min="0" max="100" required>
+            </div>
+            
+            <button type="submit">Calcular Promedio</button>
+        </form>
+        
+        {% if prom is defined %}
+        <div class="resultado">
+            <h3>Resultados:</h3>
+            <p><strong>Promedio de Notas:</strong> {{ prom }}</p>
+            <p><strong>Asistencia:</strong> {{ asist }}%</p>
+            <p class="{{ color }}"><strong>Estado:</strong> {{ estado }}</p>
+            <p><em>Criterio: Promedio ≥ 40 Y Asistencia ≥ 75%</em></p>
+        </div>
+        {% endif %}
+        
+        <a href="/" class="volver">Volver al inicio</a>
+        
+        <div class="autor">
+            <p>Cristopher Gonzalez</p>
+        </div>
+    </div>
+</body>
+</html>
